@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SasriSariStore</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --main-green: #174A20;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background-color: var(--main-green);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: #a3e6b0; }
+
+    .nav-icons { display: flex; gap: 1.2rem; font-size: 1.35rem; }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: var(--main-green);
+      padding: 1rem 0;
+    }
+
+    .mobile-menu.active { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      padding: 1rem 1.5rem;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('Sri Lankan supermarket___.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero .highlight { color: #a3e6b0; }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--main-green);
+      color: white;
+    }
+
+    .btn-green:hover { background: #0f3a18; transform: translateY(-3px); }
+
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* Sections */
+    .section { padding: 90px 0; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .title-underline {
+      width: 80px;
+      height: 4px;
+      background: var(--main-green);
+      margin: 0 auto 3rem;
+      border-radius: 2px;
+    }
+
+    /* Popular Items */
+    .popular-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.cart-btn {
+  width: 48px;
+  height: 48px;
+  background: #facc15;
+  color: #174A20;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 12px auto 0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cart-btn:hover {
+  background: #eab308;
+  transform: scale(1.1);
+}
+
+    .card-body {
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .cart-btn {
+      width: 45px;
+      height: 45px;
+      border: 2px solid var(--main-green);
+      color: var(--main-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin: 0 auto;
+      transition: all 0.3s;
+    }
+
+    .cart-btn:hover {
+      background: var(--main-green);
+      color: white;
+    }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .why-card {
+      text-align: center;
+    }
+
+    .icon-circle {
+      width: 90px;
+      height: 90px;
+      background: #e8f0e8;
+      border-radius: 20px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .icon-circle img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.4rem; }
+      .logo img { width: 45px; height: 45px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="supermarket.png" alt="SasriSariStore">
+        <div>
+          <h1 style="font-size: 1.75rem; font-weight: 700;">SasriSariStore</h1>
+          <p style="font-size: 0.8rem; margin-top: -4px; opacity: 0.9;">Convenient Service, Close to the Community</p>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Promos</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-shopping-cart"></i>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Products</a>
+      <a href="#">Promos</a>
+      <a href="#">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Everyday Essentials<br>
+          <span class="highlight">Near You,</span> Helping You<br>
+          Every Day.</h1>
+      <p>Convenient service, close to the community</p>
+      
+      <div style="margin-top: 2rem;">
+        <a href="#" class="btn btn-green">
+          <i class="fa-solid fa-cart-shopping"></i> Buy now
+        </a>
+        <a href="#" class="btn btn-outline" style="margin-left: 1rem;">
+          <i class="fa-solid fa-circle-info"></i> About Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+    <!-- Popular Items -->
+  <section class="section" style="background: white;">
+    <div class="container">
+      <h2 class="section-title">Popular Items</h2>
+      <div class="title-underline"></div>
+      
+      <div class="popular-grid">
+        <div class="card">
+          <img src="crisps.png" alt="Snacks">
+          <div class="card-body">
+            <h3>Snacks</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="canned-food.png" alt="Canned Goods">
+          <div class="card-body">
+            <h3>Canned Goods</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="soda.png" alt="Drinks">
+          <div class="card-body">
+            <h3>Drinks</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="shampoo.png" alt="Personal Care">
+          <div class="card-body">
+            <h3>Personal Care</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="spray.png" alt="Cleaning">
+          <div class="card-body">
+            <h3>Cleaning</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="basket.png" alt="Basic Needs">
+          <div class="card-body">
+            <h3>Basic Needs</h3>
+            <div class="cart-btn">🛒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" style="background: #f8f9f8;">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="title-underline"></div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon-circle"><img src="price-tag.png" alt="Affordable"></div>
+          <h3>Affordable Prices</h3>
+          <p>Everyday essentials that fit your budget.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon-circle"><img src="security.png" alt="Quality"></div>
+          <h3>Quality Products</h3>
+          <p>Carefully selected products for your family.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon-circle"><img src="friends.png" alt="Service"></div>
+          <h3>Friendly Service</h3>
+          <p>Always ready to serve with a smile.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon-circle"><img src="like.png" alt="Community"></div>
+          <h3>Community Support</h3>
+          <p>Helping local families and neighborhoods thrive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      const icon = hamburger.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+  </script>
+</body>
+</html>
